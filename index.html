@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>For My Wife Myra ❤️</title>
+
+<style>
+body {
+  margin: 0;
+  padding: 0;
+  background: linear-gradient(135deg, #ff416c, #ff4b2b);
+  font-family: Arial, sans-serif;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.card {
+  backdrop-filter: blur(20px);
+  background: rgba(255,255,255,0.2);
+  padding: 40px;
+  border-radius: 25px;
+  text-align: center;
+  width: 400px;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+  position: relative;
+}
+
+h1, p {
+  color: white;
+}
+
+button {
+  padding: 12px 30px;
+  font-size: 18px;
+  border-radius: 30px;
+  border: none;
+  cursor: pointer;
+  margin: 10px;
+  transition: 0.2s;
+}
+
+#yesBtn {
+  background: #ffffff;
+  color: #ff2e63;
+  font-weight: bold;
+}
+
+#yesBtn:hover {
+  transform: scale(1.1);
+}
+
+#noBtn {
+  background: #ff2e63;
+  color: white;
+  position: absolute;
+}
+
+.final {
+  display: none;
+  text-align: center;
+  color: white;
+  animation: fadeIn 1s ease-in-out;
+}
+
+.final img {
+  width: 220px;
+  border-radius: 20px;
+  margin-top: 20px;
+  box-shadow: 0 5px 25px rgba(0,0,0,0.5);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.heart {
+  position: absolute;
+  font-size: 20px;
+  animation: float 4s linear infinite;
+}
+
+@keyframes float {
+  0% { transform: translateY(100vh); opacity: 1; }
+  100% { transform: translateY(-10vh); opacity: 0; }
+}
+
+.confetti {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background: yellow;
+  animation: fall 3s linear infinite;
+}
+
+@keyframes fall {
+  0% { transform: translateY(-10vh); }
+  100% { transform: translateY(100vh); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card" id="mainCard">
+  <h1>Myra 💖</h1>
+  <p>Will you be my wife forever? 💍</p>
+  <button id="yesBtn">Yes ❤️</button>
+  <button id="noBtn">No 😜</button>
+</div>
+
+<div class="final" id="finalPage">
+  <h1>I Love You My Wife 😍</h1>
+  <h2>Myra, you are my today and all of my tomorrows ❤️</h2>
+  <p>From this moment, you are officially my forever 💍</p>
+  <img src="myra.jpg" alt="Myra">
+</div>
+
+<audio autoplay loop>
+  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+const mainCard = document.getElementById("mainCard");
+const finalPage = document.getElementById("finalPage");
+
+// FAST No button movement
+function moveNoButton() {
+  const x = Math.random() * 300 - 150;
+  const y = Math.random() * 200 - 100;
+  noBtn.style.transform = `translate(${x}px, ${y}px)`;
+}
+
+noBtn.addEventListener("mouseover", moveNoButton);
+noBtn.addEventListener("click", moveNoButton);
+
+// YES click
+yesBtn.addEventListener("click", () => {
+  mainCard.style.display = "none";
+  finalPage.style.display = "block";
+  startConfetti();
+});
+
+// Hearts
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.classList.add("heart");
+  heart.innerHTML = "💗";
+  heart.style.left = Math.random() * window.innerWidth + "px";
+  heart.style.fontSize = Math.random() * 25 + 15 + "px";
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 4000);
+}
+setInterval(createHeart, 200);
+
+// Confetti
+function startConfetti() {
+  for(let i=0;i<50;i++){
+    const confetti = document.createElement("div");
+    confetti.classList.add("confetti");
+    confetti.style.left = Math.random() * window.innerWidth + "px";
+    confetti.style.background = `hsl(${Math.random()*360},100%,50%)`;
+    document.body.appendChild(confetti);
+    setTimeout(()=>confetti.remove(),3000);
+  }
+}
+</script>
+
+</body>
+</html>
